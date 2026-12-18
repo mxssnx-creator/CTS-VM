@@ -151,7 +151,8 @@ export class IndicationEngine {
     const positionCost = await this.getPositionCost()
 
     for (let tpFactor = 2; tpFactor <= 22; tpFactor++) {
-      for (let slRatio = 0.2; slRatio <= 2.2; slRatio += 0.1) {
+      for (let tick = 2; tick <= 22; tick++) {
+        const slRatio = tick / 10
         positions.push(
           this.createPseudoPosition(symbol, entryPrice, tpFactor, slRatio, false, positionCost, config.type),
         )
@@ -179,7 +180,7 @@ export class IndicationEngine {
       }
     }
 
-    return positions.slice(0, 250)
+    return positions
   }
 
   private createPseudoPosition(
